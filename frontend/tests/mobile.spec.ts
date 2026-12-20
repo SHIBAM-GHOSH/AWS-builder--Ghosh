@@ -1,0 +1,15 @@
+import { test, expect } from '@playwright/test'
+test('mobile step playback, pause and return to video', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/recipe/demo')
+  const step = page.locator('#step-3')
+  await step.getByRole('button', { name: 'Watch this step' }).click()
+  await expect(step).toHaveAttribute('aria-current', 'step')
+  await page.getByRole('button', { name: 'Pause recording' }).click()
+  await expect(page.locator('video')).toHaveJSProperty('paused', true)
+  await page.locator('.mini').getByText('Roast the carrots').click()
+  await expect(page.locator('video')).toBeInViewport()
+  await expect(page.locator('.mini')).toHaveCount(0)
+  await page.locator('.transcript button').last().click()
+  await expect(page.locator('#step-6')).toHaveAttribute('aria-current', 'step')
+})

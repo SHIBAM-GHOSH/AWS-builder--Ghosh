@@ -1,0 +1,26 @@
+# Python
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+coverage.xml
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+.npm/
+test-results/
+playwright-report/
+releases/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+*.local
+.DS_Store
+Thumbs.db

@@ -1,0 +1,264 @@
+.flow {
+  max-width: 1050px;
+  padding: 56px 0 90px;
+}
+.flow-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.flow-heading p {
+  font-size: 18px;
+  margin-top: 16px;
+}
+.demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+.demo svg,
+.privacy svg {
+  flex-shrink: 0;
+}
+.upload-grid,
+.processing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  align-items: stretch;
+  padding: 34px;
+}
+.picker,
+.form-fields,
+.processing > * {
+  min-width: 0;
+}
+.drop,
+.selected {
+  min-height: 380px;
+  height: 100%;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  background: #f7efe3;
+  padding: 26px;
+}
+.picker:has([role='alert']) .drop,
+.picker:has([role='alert']) .selected {
+  height: auto;
+}
+.drop {
+  border: 2px dashed #ceb198;
+}
+.drop.drag {
+  border-color: var(--red);
+  background: #f7e1d3;
+}
+.drop.drag > * {
+  pointer-events: none;
+}
+.cloud {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--red);
+  background: #efdbca;
+}
+.flow h2 {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+.drop h2 {
+  margin-top: 8px;
+}
+.selected {
+  gap: 10px;
+}
+.selected strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.selected video,
+.processing-media img,
+.processing-media video {
+  max-height: 300px;
+  background: #271d17;
+  border-radius: 12px;
+  width: 100%;
+  object-fit: contain;
+}
+.form-fields legend {
+  font: 600 25px var(--serif);
+}
+.form-fields legend small {
+  font: 400 13px var(--sans);
+  margin-left: 6px;
+}
+.form-fields label {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+.form-fields input,
+.form-fields select {
+  font-weight: 400;
+  font-size: 16px;
+}
+.form-fields .consent,
+.privacy {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-weight: 450;
+  margin: 22px 0 18px;
+}
+.privacy {
+  margin: 16px 0 0;
+}
+progress {
+  width: 100%;
+  accent-color: var(--sage);
+}
+.processing {
+  gap: 6%;
+  align-items: start;
+}
+.processing-media h2 {
+  margin: 18px 0 10px;
+}
+.processing-media details {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.processing-media summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.processing-media summary svg:last-child {
+  margin-left: auto;
+}
+.activity {
+  font-size: 14px;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.processing li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--muted);
+  padding: 12px 0;
+  position: relative;
+}
+.processing li span {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.processing li:not(:last-child):before {
+  content: '';
+  position: absolute;
+  top: calc(50% + 14px);
+  left: 14px;
+  height: calc(100% - 28px);
+  border-left: 1px solid var(--line);
+}
+.processing li svg {
+  width: 17px;
+}
+.processing li.passed {
+  color: var(--sage);
+}
+.processing li.passed span {
+  background: var(--sage);
+  color: white;
+}
+.processing li.now {
+  color: var(--red);
+  font-weight: 650;
+}
+.processing li.now span {
+  background: #fae7da;
+}
+.saved,
+.saved a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.saved a {
+  flex: 1;
+  min-width: 0;
+}
+.saved h2 {
+  font-size: 22px;
+}
+.saved img {
+  width: 32%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.saved button {
+  padding: 10px;
+}
+@media (max-width: 800px) {
+  .flow {
+    max-width: 600px;
+    padding: 36px 0 60px;
+  }
+  .flow-heading p {
+    font-size: 16px;
+  }
+  .upload-grid,
+  .processing {
+    grid-template-columns: 100%;
+    gap: 24px;
+    padding: 20px;
+  }
+  .drop,
+  .selected {
+    padding: 20px 12px;
+    min-height: 300px;
+  }
+  .form-fields select {
+    padding: 10px;
+  }
+  .form-fields label {
+    font-size: 13px;
+  }
+  .flow h2 {
+    font-size: 24px;
+  }
+  .demo {
+    align-items: start;
+  }
+  .saved {
+    padding: 14px;
+  }
+  .saved,
+  .saved a {
+    gap: 10px;
+  }
+}

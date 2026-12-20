@@ -1,0 +1,163 @@
+.top {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+}
+.brand,
+.nav-wrap,
+.nav-wrap nav,
+.nav-end,
+.nav-wrap nav a,
+footer .wrap,
+.footer-info,
+.footer-info span {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  font-size: 32px;
+  gap: 10px;
+  letter-spacing: -0.05em;
+  font-weight: 680;
+  white-space: nowrap;
+  width: fit-content;
+}
+.brand img {
+  width: 46px;
+}
+.brand em {
+  font-weight: 600;
+}
+.nav-wrap,
+footer .wrap {
+  justify-content: space-between;
+}
+.nav-wrap {
+  height: 90px;
+}
+.nav-wrap nav {
+  gap: clamp(22px, 3.3vw, 54px);
+  font-size: 15px;
+  font-weight: 550;
+}
+.nav-wrap nav a {
+  gap: 7px;
+  min-height: 44px;
+}
+.nav-wrap nav .active {
+  color: var(--red);
+}
+.nav-upload {
+  min-height: 46px;
+  font-size: 15px;
+  padding: 0 22px;
+}
+.nav-upload svg {
+  width: 18px;
+}
+.menu-btn {
+  display: none;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 42px 0;
+}
+footer p,
+.footer-info {
+  font-size: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.footer-info {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-info span {
+  gap: 6px;
+}
+.footer-info svg {
+  color: var(--red);
+}
+@media (max-width: 1000px) {
+  .nav-wrap {
+    height: 80px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .brand img {
+    width: 40px;
+  }
+  .nav-wrap nav {
+    font-size: 14px;
+    gap: 20px;
+  }
+}
+@media (max-width: 870px) {
+  .nav-wrap nav {
+    display: none;
+  }
+  .nav-wrap nav.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--paper);
+    padding: 16px 5% 24px;
+    display: grid;
+    gap: 5px;
+    box-shadow: 0 16px 26px #30221b1c;
+    border-top: 1px solid var(--line);
+  }
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 44px;
+    margin-right: -8px;
+  }
+  .nav-end {
+    gap: 12px;
+  }
+  .nav-wrap {
+    height: 74px;
+  }
+}
+@media (max-width: 600px) {
+  footer .wrap {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 36px;
+  }
+  .nav-end {
+    gap: 6px;
+  }
+  .nav-upload {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 0 14px;
+    gap: 6px;
+  }
+  .nav-upload svg {
+    width: 16px;
+  }
+  .nav-wrap {
+    height: 70px;
+  }
+}
+@media (max-width: 380px) {
+  .nav-upload svg {
+    display: none;
+  }
+  .brand {
+    font-size: 22px;
+  }
+}
