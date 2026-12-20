@@ -102,3 +102,56 @@ def test_session_upload_and_process_flow():
         processing = test_client.post(f"/sessions/{session_id}/process")
         assert processing.status_code == 200
         assert processing.json()["status"] == "TRANSCRIBING"
+
+
+def test_process_marks_failed_on_eventbridge_client_error():
+    from botocore.exceptions import ClientError
+
+    class FailingEventBridge:
+        def publish_processing_requested(self, _session_id):
+            raise ClientError(
+                {"Error": {"Code": "InternalFailure", "Message": "boom"}},
+                "PutEvents",
+            )
+
+    database = FakeDynamoDB()
+    app.dependency_overrides[get_dynamodb_service] = lambda: database
+    app.dependency_overrides[get_s3_service] = FakeS3
+    app.dependency_overrides[get_eventbridge_service] = FailingEventBridge
+    try:
+        with TestClient(app) as test_client:
+            created = test_client.post(
+                "/sessions",
+                json={
+                    "recipeName": "Dal tadka",
+                    "cookName": "Dadi",
+                    "spokenLanguage": "hi",
+                    "outputLanguage": "en",
+                    "fileName": "dal.mp4",
+                    "contentType": "video/mp4",
+                    "fileSize": 1024,
+                },
+            )
+            session_id = created.json()["sessionId"]
+            processing = test_client.post(f"/sessions/{session_id}/process")
+            assert processing.status_code == 503
+            assert database.sessions[session_id]["status"] == "FAILED"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_s3_upload_target_includes_content_type_header():
+    from app.config import Settings
+    from app.services.s3_service import S3Service
+
+    service = S3Service.__new__(S3Service)
+    service.source_video_bucket = "test-bucket"
+    service.upload_url_expiry_seconds = 900
+
+    class StubS3Client:
+        def generate_presigned_url(self, **_kwargs):
+            return "https://example.test/presigned"
+
+    service.client = StubS3Client()
+    target = service.create_source_upload_target("abc123")
+    assert target["headers"] == {"Content-Type": "video/mp4"}

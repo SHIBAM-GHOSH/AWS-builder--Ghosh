@@ -59,7 +59,7 @@ class S3Service:
         return {
             "method": "PUT",
             "uploadUrl": upload_url,
-            "headers": {},
+            "headers": {"Content-Type": "video/mp4"},
         }
 
     def create_source_download_url(

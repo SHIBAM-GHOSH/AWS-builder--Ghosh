@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from functools import lru_cache
 from uuid import uuid4
+
+from botocore.exceptions import BotoCoreError, ClientError
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
@@ -21,22 +24,31 @@ from app.services.s3_service import S3Service
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
 
-def get_dynamodb_service(
-    settings: Settings = Depends(get_settings),
-) -> DynamoDBService:
-    return DynamoDBService(settings)
+@lru_cache(maxsize=1)
+def _cached_dynamodb_service() -> DynamoDBService:
+    return DynamoDBService(get_settings())
 
 
-def get_s3_service(
-    settings: Settings = Depends(get_settings),
-) -> S3Service:
-    return S3Service(settings)
+@lru_cache(maxsize=1)
+def _cached_s3_service() -> S3Service:
+    return S3Service(get_settings())
 
 
-def get_eventbridge_service(
-    settings: Settings = Depends(get_settings),
-) -> EventBridgeService:
-    return EventBridgeService(settings)
+@lru_cache(maxsize=1)
+def _cached_eventbridge_service() -> EventBridgeService:
+    return EventBridgeService(get_settings())
+
+
+def get_dynamodb_service() -> DynamoDBService:
+    return _cached_dynamodb_service()
+
+
+def get_s3_service() -> S3Service:
+    return _cached_s3_service()
+
+
+def get_eventbridge_service() -> EventBridgeService:
+    return _cached_eventbridge_service()
 
 
 def session_response(session: dict) -> SessionResponse:
@@ -130,12 +142,7 @@ def start_processing(
     s3: S3Service = Depends(get_s3_service),
     eventbridge: EventBridgeService = Depends(get_eventbridge_service),
 ) -> SessionResponse:
-    """
-    Confirm upload completion and queue processing.
-
-    EventBridge publishing will be added later; this endpoint currently records
-    the state required for that asynchronous workflow.
-    """
+    """Confirm upload completion and publish a ProcessingRequested event."""
 
     try:
         dynamodb.get_session(session_id)
@@ -163,7 +170,7 @@ def start_processing(
     )
     try:
         eventbridge.publish_processing_requested(session_id)
-    except RuntimeError as error:
+    except (RuntimeError, BotoCoreError, ClientError) as error:
         dynamodb.update_status(
             session_id,
             SessionStatus.FAILED,

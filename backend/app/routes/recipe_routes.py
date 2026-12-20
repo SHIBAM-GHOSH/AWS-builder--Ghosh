@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.config import Settings, get_settings
+from app.routes.session_routes import get_dynamodb_service, get_s3_service
 from app.schemas.recipe import RecipeResponse
 from app.schemas.session import SessionStatus
 from app.services.dynamodb_service import DynamoDBService, SessionNotFoundError
@@ -14,8 +17,13 @@ from app.services.s3_service import S3Service
 router = APIRouter(prefix="/sessions", tags=["recipes"])
 
 
-def get_recipe_service(settings: Settings = Depends(get_settings)) -> RecipeService:
-    return RecipeService(DynamoDBService(settings), S3Service(settings))
+@lru_cache(maxsize=1)
+def _cached_recipe_service() -> RecipeService:
+    return RecipeService(get_dynamodb_service(), get_s3_service())
+
+
+def get_recipe_service() -> RecipeService:
+    return _cached_recipe_service()
 
 
 @router.get("/{session_id}/recipe", response_model=RecipeResponse)
